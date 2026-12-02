@@ -1,4 +1,3 @@
-import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
@@ -26,7 +25,6 @@ export default function RootLayout({
           <main className="flex-1 transition-colors duration-300">
             {children}
           </main>
-          <Footer />
         </ThemeProvider>
       </body>
     </html>

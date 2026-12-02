@@ -109,7 +109,6 @@ body {
   --accent-purple: 300 43.43% 49.22%; /* #b447b4 */
   --accent-purple-hover: var(--accent-purple);
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 15%;
   --border: 0 0% 90%;
 }
 
@@ -121,7 +120,6 @@ body {
   --accent-purple: 257.84 28.68% 74.71%; /* #b7acd1 */
   --accent-purple-hover: var(--accent-purple);
   --card: 0 0% 13.33%;                 /* #222222 */
-  --card-foreground: var(--foreground);
   --border: 0 0% 20%;                  /* #333333 */
 }
 
@@ -174,10 +172,6 @@ body {
 .border-border-color { 
   border-color: hsl(var(--border)); 
   transition: border-color 0.3s ease;
-}
-.text-card-foreground { 
-  color: hsl(var(--card-foreground)); 
-  transition: color 0.3s ease;
 }
 
 /* Additional hover classes */

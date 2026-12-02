@@ -19,45 +19,31 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   return (
-    <article className="max-w-3xl mx-auto px-6 py-8 bg-background">
-      {/* Back to Projects */}
-      <div className="mb-8">
-        <Link
-          href="/projects"
-          className="text-accent-purple hover:text-accent-purple-hover transition-colors font-medium text-sm underline"
-        >
-          ← Back to projects
+    <article className="max-w-3xl mx-auto px-6 pt-10">
+      <nav aria-label="Breadcrumb" className="mb-[18px] flex font-sans text-[11px] text-muted-foreground">
+        <Link href="/projects" aria-label="Back to projects" className="inline-flex items-center gap-2.5 hover:underline">
+          <span>projects</span>
+          <span aria-hidden="true">/</span>
+          <span>project</span>
         </Link>
-      </div>
-
-      {/* Project Header */}
-      <div className="mb-8">
-        <h1 className="text-5xl font-bold mb-4 text-foreground">
+      </nav>
+      <header className="mb-7">
+        <h1 className="text-4xl sm:text-[40px] leading-[1.15] font-normal tracking-[-1px]">
           {project.title}
         </h1>
 
-        {/* Tags */}
-        {project.tags && project.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
-            {project.tags.map((tag: string) => (
-              <span
-                key={tag}
-                className="text-xs px-3 py-1 border border-border-color text-muted-foreground bg-transparent rounded-md hover:border-accent-purple hover:text-accent-purple transition-colors duration-200 cursor-pointer"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Project Description */}
-        <p className="text-base text-muted-foreground leading-relaxed">
+        <p className="mt-[11px] text-[15px] leading-normal text-muted-foreground">
           {project.description}
         </p>
-      </div>
-
-      {/* Project Content */}
-      <div className="prose prose-lg max-w-none">
+      </header>
+      {project.url && (
+        <p className="mb-4 text-sm">
+          <a href={project.url} target="_blank" rel="noreferrer" className="text-accent-purple underline underline-offset-[3px]">
+            View source on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      )}
+      <div className="prose max-w-[660px] text-base leading-[1.65]">
         <MDXRemote
           source={project.content}
           components={mdxComponents}
