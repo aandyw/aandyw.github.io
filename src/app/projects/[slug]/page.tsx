@@ -36,13 +36,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.description}
         </p>
       </header>
-      {project.url && (
-        <p className="mb-4 text-sm">
-          <a href={project.url} target="_blank" rel="noreferrer" className="text-accent-purple underline underline-offset-[3px]">
-            View source on GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </p>
-      )}
       <div className="prose max-w-[660px] text-base leading-[1.65]">
         <MDXRemote
           source={project.content}

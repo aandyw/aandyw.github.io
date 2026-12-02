@@ -1,4 +1,3 @@
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { formatReadableDate, renderMarkdownTitle } from "@/lib/utils";
 
@@ -6,25 +5,23 @@ interface BlogPostRowProps {
   date: string;
   slug: string;
   title: string;
+  excerpt: string;
 }
 
-const BlogPostRow = ({ date, slug, title }: BlogPostRowProps) => {
+const BlogPostRow = ({ date, slug, title, excerpt }: BlogPostRowProps) => {
   return (
-    <article className="border-b border-border-color">
+    <article>
       <Link
         href={`/blog/${slug}`}
-        className="flex w-full cursor-pointer items-center justify-between gap-5 py-3 text-left text-foreground transition-colors hover:text-accent-purple focus-visible:outline-none focus-visible:text-accent-purple"
+        className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-2 sm:gap-x-5 gap-y-1 py-3.5 text-foreground"
       >
-        <span className="min-w-0 text-lg leading-snug">
+        <h2 className="text-lg font-normal leading-[1.35] group-hover:underline group-focus-visible:underline">
           {renderMarkdownTitle(title)}
-        </span>
-
-        <span className="flex shrink-0 items-center gap-4">
-          <time dateTime={date} className="text-xs text-muted-foreground">
-            {formatReadableDate(date)}
-          </time>
-          <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-        </span>
+        </h2>
+        <time dateTime={date} className="whitespace-nowrap text-xs text-muted-foreground">
+          {formatReadableDate(date)}
+        </time>
+        {excerpt && <p className="col-span-2 line-clamp-2 text-[15px] leading-normal text-muted-foreground">{excerpt}</p>}
       </Link>
     </article>
   );

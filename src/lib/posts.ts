@@ -1,3 +1,5 @@
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { toString } from "mdast-util-to-string";
 import { getAllContent, getContentBySlug, getContentSlugs } from "./content";
 
 export interface Post {
@@ -23,4 +25,12 @@ export function getPostBySlug(slug: string): Post | null {
 
 export function getPostSlugs(): string[] {
   return getContentSlugs("posts");
+}
+
+export function getPostExcerpt(content: string): string {
+  return fromMarkdown(content).children
+    .filter(node => node.type === "paragraph")
+    .slice(0, 3)
+    .map(node => toString(node))
+    .join(" ").trim().split(/\s+/).slice(0, 160).join(" ");
 }

@@ -7,6 +7,7 @@ import remarkMath from "remark-math";
 import { mdxComponents } from "@/components/mdx-components";
 import { getPostBySlug, getPostSlugs } from "@/lib/posts";
 import { formatReadableDate, renderMarkdownTitle } from "@/lib/utils";
+import "./post.css";
 
 export async function generateStaticParams() {
   const slugs = getPostSlugs();
@@ -19,12 +20,12 @@ const PostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
   if (!post) notFound();
 
   return (
-    <article className="max-w-3xl mx-auto px-6 py-6">
+    <article className="blog-post max-w-3xl mx-auto px-6 py-6">
       <div className="mb-8">
-        <h1 className="text-5xl font-bold mb-2">
+        <h1 className="blog-post-title mb-2">
           {renderMarkdownTitle(post.title)}
         </h1>
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+        <div className="blog-post-meta flex items-center gap-3 text-muted-foreground">
           <time dateTime={post.date}>{formatReadableDate(post.date)}</time>
           <span>•</span>
           <span>{post.readingTime}</span>
@@ -36,7 +37,7 @@ const PostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
             {post.tags.map((tag: string) => (
               <span
                 key={tag}
-                className="text-xs px-2 py-1 border border-border-color text-muted-foreground hover:border-accent-purple hover:text-accent-purple bg-transparent rounded-md transition-colors duration-200"
+                className="blog-post-meta px-2 py-1 border border-border-color text-muted-foreground hover:border-accent-purple hover:text-accent-purple bg-transparent rounded-md transition-colors duration-200"
               >
                 {tag}
               </span>
