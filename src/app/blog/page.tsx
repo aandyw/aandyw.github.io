@@ -7,7 +7,7 @@ const Blog = () => {
   return (
     <main className="max-w-3xl mx-auto px-6 py-12">
       <header className="mb-16">
-        <h1 className="text-5xl font-light mb-4 text-foreground">yapanese</h1>
+        <h1 className="text-[40px] [@media(max-width:640px)]:text-[36px] leading-none font-light mb-4 text-foreground">yapanese</h1>
         <p className="text-base text-muted-foreground font-light max-w-2xl">
           An imperfect blog on topics of interest
         </p>

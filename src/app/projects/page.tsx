@@ -13,7 +13,7 @@ export default function ProjectsPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-12">
       <header className="mb-16">
-        <h1 className="text-5xl font-light mb-4 text-foreground">projects</h1>
+        <h1 className="text-[40px] [@media(max-width:640px)]:text-[36px] leading-none font-light mb-4 text-foreground">projects</h1>
         <p className="text-base text-muted-foreground font-light max-w-2xl">
           A growing collection of projects.
         </p>
