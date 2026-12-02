@@ -18,7 +18,7 @@ const Navigation = () => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
 
   // Prevent hydration mismatch by only rendering after mount
   useEffect(() => {
@@ -75,25 +75,25 @@ const Navigation = () => {
     { label: "cv", href: "/cv" },
   ];
 
+  const currentSection = (href: string) => {
+    if (pathname === href) return "page";
+    if (href !== "/" && pathname.startsWith(href + "/")) return "location";
+  };
+
   return (
     <div className="relative w-full max-w-3xl mx-auto mobile-menu-container">
       <nav className="flex items-center justify-between w-full px-6 py-6">
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-8">
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
             return (
               <Button
                 key={item.label}
                 variant="ghost"
-                className={`${
-                  isActive
-                    ? "text-accent-purple"
-                    : "text-foreground hover:text-accent-purple"
-                } hover:bg-transparent p-0 h-auto font-light transition-colors text-base`}
+                className="site-nav-link hover:bg-transparent p-0 h-auto transition-colors"
                 asChild
               >
-                <Link href={item.href}>{item.label}</Link>
+                <Link href={item.href} aria-current={currentSection(item.href)}>{item.label}</Link>
               </Button>
             );
           })}
@@ -135,20 +135,15 @@ const Navigation = () => {
         <div className="md:hidden absolute top-full left-0 right-0 z-50 bg-background border-b border-border shadow-lg mobile-dropdown-enter">
           <div className="flex flex-col space-y-1 p-4">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
               return (
                 <Button
                   key={item.label}
                   variant="ghost"
-                  className={`${
-                    isActive
-                      ? "text-accent-purple bg-accent-purple/10"
-                      : "text-foreground hover:text-accent-purple hover:bg-accent-purple/5"
-                  } justify-start p-3 h-auto font-light transition-colors text-base rounded-md`}
+                  className="site-nav-link hover:bg-transparent justify-start p-3 h-auto transition-colors rounded-md"
                   asChild
                   onClick={closeMobileMenu}
                 >
-                  <Link href={item.href}>{item.label}</Link>
+                  <Link href={item.href} aria-current={currentSection(item.href)}>{item.label}</Link>
                 </Button>
               );
             })}

@@ -2,7 +2,7 @@
 @import "katex/dist/katex.min.css";
 
 body {
-  font-family: "Iowan Old Style BT", Georgia, serif;
+  font-family: "Iowan Old Style BT", "Iowan Old Style", Georgia, serif;
 }
 
 @layer base {
@@ -61,7 +61,7 @@ body {
   
   /* Specific styling for MDX content */
   .prose {
-    font-family: "Iowan Old Style BT", Georgia, serif;
+    font-family: inherit;
     font-weight: 400;
     font-size: 17px;
     line-height: 26px;
@@ -126,6 +126,24 @@ body {
 }
 
 /* Custom classes */
+.site-nav-link {
+  font-size: 14px;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+.site-nav-link:hover,
+.site-nav-link[aria-current] {
+  color: hsl(var(--foreground));
+}
+.site-nav-link[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 5px;
+}
+@media (max-width: 460px) {
+  .site-nav-link { font-size: 13px; }
+}
+
 .bg-background { 
   background-color: hsl(var(--background)); 
   transition: background-color 0.3s ease;
