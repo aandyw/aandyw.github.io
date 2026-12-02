@@ -84,7 +84,7 @@ const Navigation = () => {
     <div className="relative w-full max-w-3xl mx-auto mobile-menu-container">
       <nav className="flex items-center justify-between w-full px-6 py-6">
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center gap-[19px]">
           {navItems.map((item) => {
             return (
               <Button
