@@ -1,5 +1,3 @@
-import type { MDXComponents } from "mdx/types";
-
 // Define all components in one place
 const allComponents = {
   h1: ({ children }: any) => (
@@ -100,14 +98,6 @@ const allComponents = {
     </div>
   ),
 };
-
-// Export for useMDXComponents hook (MDX ecosystem)
-export function useMDXComponents(components: MDXComponents): MDXComponents {
-  return {
-    ...allComponents,
-    ...components,
-  };
-}
 
 // Export directly for MDXRemote (Next.js app)
 export const mdxComponents = allComponents;

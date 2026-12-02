@@ -18,44 +18,25 @@ body {
     transition: none !important;
   }
 
-  /* Force bullet points to be visible - override any conflicting styles */
-  ul {
-    list-style-type: disc !important;
+  /* Keep Markdown lists visible despite utility resets. */
+  ul, ol {
     list-style-position: outside !important;
     padding-left: 2rem !important;
   }
-  
-  ul li::marker {
-    color: hsl(var(--foreground));
+
+  ul {
+    list-style-type: disc !important;
   }
   
   ol {
     list-style-type: decimal !important;
-    list-style-position: outside !important;
-    padding-left: 2rem !important;
   }
   
-  ol li::marker {
+  li::marker {
     color: hsl(var(--foreground));
   }
   
   li {
-    display: list-item !important;
-  }
-  
-  /* Override any potential Tailwind or other CSS framework list resets */
-  ul[class], ol[class] {
-    list-style-type: disc !important;
-    list-style-position: outside !important;
-    padding-left: 2rem !important;
-  }
-  
-  ol[class] {
-    list-style-type: decimal !important;
-  }
-  
-  /* Ensure list items are properly displayed */
-  li[class] {
     display: list-item !important;
   }
   
@@ -69,8 +50,6 @@ body {
   
   .prose ul, .prose ol {
     margin-bottom: 1.5rem;
-    list-style-position: outside;
-    padding-left: 2rem;
   }
   
   .prose li {
@@ -79,25 +58,8 @@ body {
   }
   
   /* Ensure bullet points are visible and theme-aware */
-  .prose ul li::marker {
-    color: hsl(var(--foreground));
+  .prose li::marker {
     font-weight: 400;
-  }
-  
-  .prose ol li::marker {
-    color: hsl(var(--foreground));
-    font-weight: 400;
-  }
-  
-  /* Fallback for browsers that don't support ::marker */
-  .prose ul {
-    list-style-type: disc;
-    list-style-position: outside;
-  }
-  
-  .prose ol {
-    list-style-type: decimal;
-    list-style-position: outside;
   }
 }
 
@@ -144,45 +106,30 @@ body {
 
 .bg-background { 
   background-color: hsl(var(--background)); 
-  transition: background-color 0.3s ease;
 }
 .text-foreground { 
   color: hsl(var(--foreground)); 
-  transition: color 0.3s ease;
 }
 .text-muted-foreground { 
   color: hsl(var(--muted-foreground)); 
-  transition: color 0.3s ease;
 }
 .text-accent-purple { 
   color: hsl(var(--accent-purple)); 
-  transition: color 0.3s ease;
 }
 .hover\:text-accent-purple-hover:hover { 
   color: hsl(var(--accent-purple-hover)); 
 }
 .bg-card { 
   background-color: hsl(var(--card)); 
-  transition: background-color 0.3s ease;
 }
-.border-border { 
-  border-color: hsl(var(--border)); 
-  transition: order-color 0.3s ease;
-}
+.border-border,
 .border-border-color { 
   border-color: hsl(var(--border)); 
-  transition: border-color 0.3s ease;
 }
 
 /* Additional hover classes */
 .hover\:border-accent-purple:hover {
   border-color: hsl(var(--accent-purple));
-}
-.hover\:bg-accent-purple:hover {
-  background-color: hsl(var(--accent-purple));
-}
-.hover\:text-white:hover {
-  color: hsl(var(--accent-purple));
 }
 .hover\:text-accent-purple:hover {
   color: hsl(var(--accent-purple));

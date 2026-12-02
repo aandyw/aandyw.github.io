@@ -20,7 +20,7 @@ export default function ProjectsPage() {
       <div className="grid gap-9">
         {projects.map((project) => (
           <article key={project.slug}>
-            <Link href={`/projects/${project.slug}`} className="group flex items-start gap-5">
+            <Link href={`/projects/${project.slug}`} className="group grid grid-cols-[80px_minmax(0,1fr)] items-start gap-5 sm:grid-cols-[115px_minmax(0,1fr)]">
               <Image
                 src={project.image}
                 alt=""
@@ -28,11 +28,11 @@ export default function ProjectsPage() {
                 height={85}
                 className="h-[65px] w-20 shrink-0 rounded-[2px] object-cover sm:h-[85px] sm:w-[115px]"
               />
-              <div className="min-w-0">
+              <div className="min-w-0 break-words">
                 <h2 className="mb-[7px] text-xl leading-[1.3] font-normal group-hover:underline group-focus-visible:underline">
                   {project.title}
                 </h2>
-                <p className="text-sm leading-normal text-muted-foreground">{project.description}</p>
+                <p className="text-balance text-sm leading-normal text-muted-foreground">{project.description}</p>
                 {project.tags?.length > 0 && (
                   <p className="mt-1.5 text-[11px] text-muted-foreground">{project.tags.join(" · ")}</p>
                 )}
@@ -55,8 +55,8 @@ export default function ProjectsPage() {
         <div className="space-y-12">
           {publications.map((pub) => (
             <article key={pub.slug} className="group relative">
-              <div className="space-y-3 pr-20">
-                <h3 className="text-lg font-light text-foreground leading-relaxed">
+              <div className="min-w-0 space-y-3 break-words">
+                <h3 className="text-balance text-lg font-light text-foreground leading-relaxed">
                   {pub.title}
                 </h3>
 
@@ -80,6 +80,7 @@ export default function ProjectsPage() {
                   {new Date(pub.date).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "short",
+                    timeZone: "UTC",
                   })}
                 </p>
 
