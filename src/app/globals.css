@@ -113,19 +113,16 @@ body {
   --border: 0 0% 90%;
 }
 
-/* Dark mode */
+/* Notion charcoal */
 .dark {
-  --background: 220 13% 18%;    /* Dark charcoal #282c34 */
-  --foreground: 220 14% 96%;    /* Light gray text #abb2bf */
-  --muted-foreground: 220 9% 55%; /* Medium gray #5c6370 */
-  
-  /* Enhanced purple accent */
-  --accent-purple: 286 60% 67%;       /* Vibrant purple #c678dd */
-  --accent-purple-hover: 286 65% 72%; /* Brighter purple on hover */
-  
-  --card: 220 13% 21%;          /* Slightly lighter charcoal #21252b */
-  --card-foreground: 220 14% 96%;    /* Light gray text for cards */
-  --border: 220 13% 28%;        /* Border color #3e4451 */
+  --background: 0 0% 9.8%;             /* #191919 */
+  --foreground: 60 3.85% 89.8%;        /* #e6e6e4 */
+  --muted-foreground: 60 2.13% 63.14%; /* #a3a39f */
+  --accent-purple: 257.84 28.68% 74.71%; /* #b7acd1 */
+  --accent-purple-hover: var(--accent-purple);
+  --card: 0 0% 13.33%;                 /* #222222 */
+  --card-foreground: var(--foreground);
+  --border: 0 0% 20%;                  /* #333333 */
 }
 
 /* Custom classes */
