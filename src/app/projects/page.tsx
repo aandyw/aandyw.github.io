@@ -32,7 +32,7 @@ export default function ProjectsPage() {
                 <h2 className="mb-[7px] text-xl leading-[1.3] font-normal group-hover:underline group-focus-visible:underline">
                   {project.title}
                 </h2>
-                <p className="text-balance text-sm leading-normal text-muted-foreground">{project.description}</p>
+                <p className="md:max-w-11/12 text-sm leading-normal text-muted-foreground">{project.description}</p>
                 {project.tags?.length > 0 && (
                   <p className="mt-1.5 text-[11px] text-muted-foreground">{project.tags.join(" · ")}</p>
                 )}
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
           {publications.map((pub) => (
             <article key={pub.slug} className="group relative">
               <div className="min-w-0 space-y-3 break-words">
-                <h3 className="text-balance text-lg font-light text-foreground leading-relaxed">
+                <h3 className="md:max-w-11/12 text-lg font-light text-foreground leading-relaxed">
                   {pub.title}
                 </h3>
 
