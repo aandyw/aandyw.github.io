@@ -20,13 +20,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <article className="max-w-3xl mx-auto px-6 pt-10">
-      <nav aria-label="Breadcrumb" className="mb-[18px] flex font-sans text-[11px] text-muted-foreground">
-        <Link href="/projects" aria-label="Back to projects" className="inline-flex items-center gap-2.5 hover:underline">
-          <span>projects</span>
-          <span aria-hidden="true">/</span>
-          <span>project</span>
-        </Link>
-      </nav>
+      <Link href="/projects" aria-label="Back to projects" className="mb-[18px] flex w-fit items-center gap-1 text-[11px] text-muted-foreground hover:underline focus-visible:underline">
+        <span aria-hidden="true">←</span> Back
+      </Link>
       <header className="mb-7">
         <h1 className="text-4xl sm:text-[40px] leading-[1.15] font-normal tracking-[-1px]">
           {project.title}

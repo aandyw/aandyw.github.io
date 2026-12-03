@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeKatex from "rehype-katex";
@@ -21,6 +22,9 @@ const PostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
 
   return (
     <article className="blog-post max-w-3xl mx-auto px-6 py-6">
+      <Link href="/blog" aria-label="Back to blog" className="mb-[18px] flex w-fit items-center gap-1 text-[11px] text-muted-foreground hover:underline focus-visible:underline">
+        <span aria-hidden="true">←</span> Back
+      </Link>
       <div className="mb-8">
         <h1 className="blog-post-title mb-2">
           {renderMarkdownTitle(post.title)}
